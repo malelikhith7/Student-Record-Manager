@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Student Records | Java DSA Engine</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <span>Project Title: Integrated Java System</span>
+            <h1>Student Record <span>Manager</span></h1>
+            <p style="color: var(--text-secondary); max-width: 600px; line-height: 1.6;">
+                A high-performance academic management dashboard powered by a custom Java DSA engine, utilizing $O(N^2)$
+                sorting and $O(1)$ constant-time data access.
+            </p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Left Side: Registration Entry -->
+            <section class="glass-card">
+                <h2 class="section-title"><i class="fas fa-user-plus"></i> New Enrollment</h2>
+
+                <form id="student-form">
+                    <div class="input-group">
+                        <label for="roll">Identification (Roll No)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="roll" placeholder="UID: 000" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="name">Legal Full Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="marks">Academic Performance (Marks)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="marks" step="0.1" placeholder="Score: 0 - 100" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-database"></i> Add to Registry
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary" style="margin-top: 1rem;">
+                        <i class="fas fa-rotate-right"></i> Reset Form
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Side: Database View -->
+            <section class="glass-card">
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-label">Total Records</div>
+                        <div class="stat-value" id="count-total">0</div>
+                    </div>
+                    <div class="stat-item" style="border-color: var(--success);">
+                        <div class="stat-label">Avg. Percentage</div>
+                        <div class="stat-value" id="avg-marks">0%</div>
+                    </div>
+                </div>
+
+                <div class="table-header">
+                    <div class="filter-group">
+                        <button onclick="sortRecords('marks')" class="btn btn-secondary"
+                            style="padding: 0.6rem 1rem; font-size: 0.8rem; width: auto;">
+                            <i class="fas fa-sort-amount-down"></i> Sort Marks (DSA)
+                        </button>
+                        <button onclick="sortRecords('name')" class="btn btn-secondary"
+                            style="padding: 0.6rem 1rem; font-size: 0.8rem; width: auto;">
+                            <i class="fas fa-arrow-down-a-z"></i> Sort Name
+                        </button>
+                    </div>
+
+                    <div class="input-wrapper table-search">
+                        <input type="text" id="search-input" placeholder="Quick Search (DSA Linear)..."
+                            onkeyup="handleSearch()">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>UID</th>
+                                <th>Student Identity</th>
+                                <th>Performance</th>
+                                <th>Status / Grade</th>
+                                <th>Control</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body">
+                            <!-- Rows loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                </main>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div id="status-indicator" class="server-status">
+        <div class="status-dot"></div>
+        <span id="server-msg">Server Offline</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
